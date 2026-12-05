@@ -1,0 +1,86 @@
+schema: '2.0'
+stages:
+  prepare:
+    cmd: python src/prepare.py
+    deps:
+    - path: data/Heart_Disease_Prediction.csv
+      hash: md5
+      md5: bde77728726675cb665f948df8ade988
+      size: 79346
+    - path: src/prepare.py
+      hash: md5
+      md5: 1fa6888e63f84ecd8bcbd29dbe9134be
+      size: 1130
+    params:
+      params.yaml:
+        prepare.random_state: 42
+        prepare.test_size: 0.2
+    outs:
+    - path: data/test.csv
+      hash: md5
+      md5: 8aeef6eaca3f0811b3a11a4cef37738d
+      size: 16380
+    - path: data/train.csv
+      hash: md5
+      md5: a2e3a00fbd8c660c3c4a850fe686cff8
+      size: 66299
+  train:
+    cmd: python src/train.py
+    deps:
+    - path: data/train.csv
+      hash: md5
+      md5: a2e3a00fbd8c660c3c4a850fe686cff8
+      size: 66299
+    - path: src/train.py
+      hash: md5
+      md5: 789a53a2373fe3936fe601c0d6b81f01
+      size: 1935
+    params:
+      params.yaml:
+        models:
+          random_forest:
+            n_estimators: 300
+            max_depth: 8
+            min_samples_split: 5
+            class_weight: balanced
+            random_state: 42
+          xgboost:
+            n_estimators: 300
+            max_depth: 3
+            learning_rate: 0.03
+            subsample: 0.8
+            colsample_bytree: 0.8
+            eval_metric: logloss
+            random_state: 42
+    outs:
+    - path: models
+      hash: md5
+      md5: ba937713ae9f8a1a6cf2688a4b67a0f0.dir
+      size: 3627663
+      nfiles: 2
+  evaluate:
+    cmd: python src/evaluate.py
+    deps:
+    - path: data/test.csv
+      hash: md5
+      md5: 8aeef6eaca3f0811b3a11a4cef37738d
+      size: 16380
+    - path: models
+      hash: md5
+      md5: ba937713ae9f8a1a6cf2688a4b67a0f0.dir
+      size: 3627663
+      nfiles: 2
+    - path: src/evaluate.py
+      hash: md5
+      md5: 50ec64f42d96d9b4b9c2bc59e9cbaebc
+      size: 2052
+    params:
+      params.yaml:
+        mlflow:
+          experiment_name: Heart Disease Prediction Experiment
+          tracking_uri: sqlite:////content/Heart-Disease-Prediction/mlflow.db
+    outs:
+    - path: reports/metrics.csv
+      hash: md5
+      md5: 24cebfe0b483404353978956494c7616
+      size: 261
