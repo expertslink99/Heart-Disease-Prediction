@@ -1,0 +1,8 @@
+{
+    "reference_dataset": "data/train.csv",
+    "current_dataset": "data/test.csv",
+    "total_features_tested": 14,
+    "features_with_drift": 1,
+    "drift_threshold": 0.05,
+    "monitoring_status": "Drift detected"
+}
