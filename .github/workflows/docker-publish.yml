@@ -35,6 +35,8 @@ jobs:
           pip install pytest httpx
 
       - name: Run API Tests
+        env:
+          PYTHONPATH: ${{ github.workspace }}
         run: |
           pytest -v tests/
 
