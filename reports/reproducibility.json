@@ -1,0 +1,8 @@
+{
+    "dataset": "data/Heart_Disease_Prediction.csv",
+    "dataset_sha256": "574f2fa2b43012fa25fca4fcdb36bd7c6bccdd0af4242f6c0e4c8633c5a072ae",
+    "random_state": 42,
+    "test_size": 0.2,
+    "python_version": "3.13.18 (main, Oct 26 2026, 15:28:15) [GCC 13.3.0]",
+    "platform": "Linux-6.6.159+-x86_64-with-glibc2.39"
+}
